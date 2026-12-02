@@ -492,27 +492,34 @@
           headers: { Accept: 'application/json' },
         });
         const result = await response.json().catch(() => ({}));
+        const ok =
+          response.ok &&
+          (result.success === true ||
+            result.success === 'true' ||
+            String(result.message || '')
+              .toLowerCase()
+              .includes('success'));
 
-        if (response.ok && result.success) {
+        if (ok) {
           const serviceField = contactForm.querySelector('#service, [name="service"]');
           const interesseServizio = serviceField && serviceField.value ? String(serviceField.value) : 'non_specificato';
           contactForm.reset();
           clearFieldErrors();
           resetCaptcha();
           setFormStatus('success', 'Messaggio inviato! Ti rispondo entro 24 ore lavorative.');
-          /* Lead = evento consigliato GA4 `generate_lead` (non qualify_lead / close_convert_lead).
-             In GA4: Eventi recenti → stella su generate_lead come evento chiave. */
+          /* GA4 recommended event — compare solo dopo submit riuscito (non su form_start). */
           const leadParams = {
             metodo_contatto: 'form_sito',
             interesse_servizio: interesseServizio,
           };
-          if (window.EvoloAnalytics && typeof window.EvoloAnalytics.trackEvent === 'function') {
-            window.EvoloAnalytics.trackEvent('generate_lead', leadParams);
-          } else if (typeof window.gtag === 'function') {
-            window.gtag('event', 'generate_lead', leadParams);
-          }
           window.dataLayer = window.dataLayer || [];
           window.dataLayer.push({ event: 'generate_lead', ...leadParams });
+          if (typeof window.gtag === 'function') {
+            window.gtag('event', 'generate_lead', leadParams);
+          }
+          if (window.EvoloAnalytics && typeof window.EvoloAnalytics.trackEvent === 'function') {
+            window.EvoloAnalytics.trackEvent('generate_lead', leadParams);
+          }
         } else {
           resetCaptcha();
           setFormStatus('error', result.message || 'Invio non riuscito. Riprova tra poco o scrivimi via email.');
