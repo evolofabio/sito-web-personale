@@ -55,7 +55,7 @@
 
 | Evento | Quando | Note |
 |--------|--------|------|
-| `generazione_lead` | Form contatto inviato con successo | Param: `metodo_contatto`, `interesse_servizio` |
+| `generate_lead` | Form contatto inviato con successo (evento consigliato GA4) | Param: `metodo_contatto`, `interesse_servizio` |
 | `clic_cta_contatti` | Click link verso `#contatti` | Intent |
 | `clic_cta_sticky` | Sticky CTA | Solo pagine con sticky |
 | `clic_email` | mailto | |
@@ -65,7 +65,8 @@
 | `clic_portfolio` | Link a progetti live | |
 | `uso_simulatore_pos` | Interazione simulatore commissioni | param `azione` |
 
-In GA4: **Admin → Eventi** — segna come conversione almeno `generazione_lead` (se non già fatto).
+In GA4: **Admin → Eventi → Eventi recenti** — stella su `generate_lead` come evento chiave.  
+`qualify_lead` / `close_convert_lead` / `purchase` sono altro (funnel CRM): restano a 0 se non li invii dal sito.
 
 ---
 
@@ -146,7 +147,7 @@ Con quei file si chiude il report §4 (nessuna stima al posto dei dati).
 - [x] Deploy Fase 1–2 su produzione (`main` push 31/10/2026)  
 - [x] Richiesta indicizzazione GSC per le URL nuove (31/10/2026, da Fabio)  
 - [x] Verifica live `sitemap.xml` (HTTP 200)  
-- [ ] GA4: conversione su `generazione_lead` (istantanea senza eventi chiave)  
+- [ ] GA4: stella su `generate_lead` (non solo qualify_lead / close_convert_lead)  
 - [x] Baseline §4 compilata (YTD) — vedi REPORT-BASELINE  
 - [x] Export GSC ultimi 3 mesi + GA4 lead (2 dic 2026) — vedi REPORT-GSC-GA4-2026-12-02  
 - [ ] Export **ultimi 28 giorni** a fine dicembre (CTR + Limitless)  
