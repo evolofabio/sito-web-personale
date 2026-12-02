@@ -500,17 +500,19 @@
           clearFieldErrors();
           resetCaptcha();
           setFormStatus('success', 'Messaggio inviato! Ti rispondo entro 24 ore lavorative.');
-          if (typeof window !== 'undefined' && typeof window.gtag === 'function') {
-            window.gtag('event', 'generazione_lead', {
-              metodo_contatto: 'form_sito',
-              interesse_servizio: interesseServizio,
-            });
-          } else if (window.EvoloAnalytics && typeof window.EvoloAnalytics.trackEvent === 'function') {
-            window.EvoloAnalytics.trackEvent('generazione_lead', {
-              metodo_contatto: 'form_sito',
-              interesse_servizio: interesseServizio,
-            });
+          /* Lead: invia sempre a gtag/dataLayer se presente (Consent Mode gestisce lo storage).
+             In GA4: Admin → Eventi → marca generazione_lead come conversione. */
+          const leadParams = {
+            metodo_contatto: 'form_sito',
+            interesse_servizio: interesseServizio,
+          };
+          if (window.EvoloAnalytics && typeof window.EvoloAnalytics.trackEvent === 'function') {
+            window.EvoloAnalytics.trackEvent('generazione_lead', leadParams);
+          } else if (typeof window.gtag === 'function') {
+            window.gtag('event', 'generazione_lead', leadParams);
           }
+          window.dataLayer = window.dataLayer || [];
+          window.dataLayer.push({ event: 'generazione_lead', ...leadParams });
         } else {
           resetCaptcha();
           setFormStatus('error', result.message || 'Invio non riuscito. Riprova tra poco o scrivimi via email.');

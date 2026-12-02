@@ -1,0 +1,237 @@
+# ----------------------------------------
+# Panoramica Generazione di lead
+# Account: CivicOS
+# Proprietà: Evolo Digital Studio
+# ----------------------------------------
+#  
+# Data di inizio: 20261102
+# Data di fine: 20261201
+N° giorno,Nuovi utenti
+0000,0
+0001,1
+0002,0
+0003,0
+0004,0
+0005,0
+0006,0
+0007,1
+0008,0
+0009,0
+0010,0
+0011,0
+0012,0
+0013,0
+0014,1
+0015,0
+0016,0
+0017,0
+0018,0
+0019,0
+0020,0
+0021,0
+0022,0
+0023,0
+0024,0
+0025,0
+0026,1
+0027,0
+0028,0
+0029,1
+
+# Data di inizio: 20261102
+# Data di fine: 20261201
+N° giorno,Utenti di ritorno
+0000,0
+0001,0
+0002,0
+0003,0
+0004,0
+0005,0
+0006,0
+0007,1
+0008,0
+0009,1
+0010,0
+0011,1
+0012,0
+0013,0
+0014,0
+0015,0
+0016,0
+0017,0
+0018,0
+0019,0
+0020,0
+0021,0
+0022,0
+0023,0
+0024,0
+0025,0
+0026,0
+0027,0
+0028,1
+0029,0
+
+# Data di inizio: 20261102
+# Data di fine: 20261201
+N° giorno,Lead qualificati
+0000,0
+0001,0
+0002,0
+0003,0
+0004,0
+0005,0
+0006,0
+0007,0
+0008,0
+0009,0
+0010,0
+0011,0
+0012,0
+0013,0
+0014,0
+0015,0
+0016,0
+0017,0
+0018,0
+0019,0
+0020,0
+0021,0
+0022,0
+0023,0
+0024,0
+0025,0
+0026,0
+0027,0
+0028,0
+0029,0
+
+# Data di inizio: 20261102
+# Data di fine: 20261201
+N° giorno,Lead convertiti
+0000,0
+0001,0
+0002,0
+0003,0
+0004,0
+0005,0
+0006,0
+0007,0
+0008,0
+0009,0
+0010,0
+0011,0
+0012,0
+0013,0
+0014,0
+0015,0
+0016,0
+0017,0
+0018,0
+0019,0
+0020,0
+0021,0
+0022,0
+0023,0
+0024,0
+0025,0
+0026,0
+0027,0
+0028,0
+0029,0
+
+#  
+# Data di inizio: 20261102
+# Data di fine: 20261201
+Piattaforma,Eventi chiave
+
+
+#  
+# Data di inizio: 20261102
+# Data di fine: 20261201
+Gruppo di canali principale del primo utente (Gruppo di canali predefinito),Nuovi utenti
+Organic Social,3
+Direct,1
+Organic Search,1
+
+# How well do you retain your users?
+# Data di inizio: 20261018
+# Data di fine: 20261128
+Data,Settimana 0,Settimana 1,Settimana 2,Settimana 3,Settimana 4,Settimana 5
+18 ott - 24 ott,0,0,0,0,0,0
+25 ott - 31 ott,0,0,0,0,0,-1
+1 nov - 7 nov,1,0,0,0,-1,-1
+8 nov - 14 nov,1,0,0,-1,-1,-1
+15 nov - 21 nov,1,0,-1,-1,-1,-1
+22 nov - 28 nov,1,-1,-1,-1,-1,-1
+
+#  
+# Data di inizio: 20261102
+# Data di fine: 20261201
+Nome segmento di pubblico,Utenti attivi
+All Users,7
+
+#  
+# Data di inizio: 20261102
+# Data di fine: 20261201
+Città,Utenti attivi
+Springfield,2
+Arenzano,1
+Colleferro,1
+Florence,1
+Milan,1
+Palermo,1
+
+#  
+# Data di inizio: 20261102
+# Data di fine: 20261201
+Pagina di destinazione + stringa di query,Impressioni di ricerca organica Google
+/sito-web-cosenza-calabria.html,73
+/manutenzione-sito-web.html,53
+/pos-per-negozi-e-attivita.html,25
+/,22
+/creazione-siti-web-vibo-valentia.html,22
+/quando-serve-plugin-wordpress-su-misura.html,21
+/come-far-trovare-sito-su-google.html,19
+/nextgen-english-school.html,17
+/confronto-commissioni-pos.html,15
+/soluzioni-pos.html,15
+/ecommerce.html,14
+/sito-wordpress-su-misura.html,8
+/restyling-sito-wordpress.html,6
+/assistenza-informatica-pmi-cosa-include.html,5
+/siti-web-mepa.html,5
+/chi-sono.html,4
+/assistenza-informatica-aziende.html,3
+/civicos.html,3
+/siti-web-pubblica-amministrazione.html,3
+/come-scegliere-sviluppatore-sito-web.html,2
+/manutenzione-wordpress-piano-vs-spot.html,2
+/plugin-prenotazioni-case-vacanza-wordpress.html,2
+/software-su-misura.html,2
+/blog.html,1
+/quanto-costa-sito-web.html,1
+/segnali-restyling-sito-web.html,1
+/siti-web-per-professionisti.html,1
+/sito-web-per-parrucchieri-saloni.html,1
+/tempo-realizzazione-sito-web.html,1
+
+#  
+# Data di inizio: 20261102
+# Data di fine: 20261201
+Query di ricerca organica Google,Clic di ricerca organica Google
+
+
+#  
+# Data di inizio: 20261102
+# Data di fine: 20261201
+Sorgente manuale della sessione,Sessioni
+visitamedical.it,4
+m.facebook.com,2
+bing,1
+ig,1
+
+#  
+# Data di inizio: 20261102
+# Data di fine: 20261201
+N° giorno

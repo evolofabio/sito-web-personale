@@ -148,8 +148,9 @@ Con quei file si chiude il report §4 (nessuna stima al posto dei dati).
 - [x] Verifica live `sitemap.xml` (HTTP 200)  
 - [ ] GA4: conversione su `generazione_lead` (istantanea senza eventi chiave)  
 - [x] Baseline §4 compilata (YTD) — vedi REPORT-BASELINE  
-- [ ] Export **ultimi 28 giorni** a fine novembre (effetto hub)  
-- [ ] Dopo 90 giorni: confronto vs questa baseline  
+- [x] Export GSC ultimi 3 mesi + GA4 lead (2 dic 2026) — vedi REPORT-GSC-GA4-2026-12-02  
+- [ ] Export **ultimi 28 giorni** a fine dicembre (CTR + Limitless)  
+- [ ] Dopo 90 giorni: confronto vs baseline 31/10  
 
 ---
 
