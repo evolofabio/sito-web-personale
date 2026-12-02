@@ -507,18 +507,28 @@
           clearFieldErrors();
           resetCaptcha();
           setFormStatus('success', 'Messaggio inviato! Ti rispondo entro 24 ore lavorative.');
-          /* GA4 recommended event — compare solo dopo submit riuscito (non su form_start). */
+          /* GA4 generate_lead: solo dopo submit riuscito. DebugView richiede ?ga_debug=1 */
           const leadParams = {
             metodo_contatto: 'form_sito',
             interesse_servizio: interesseServizio,
           };
-          window.dataLayer = window.dataLayer || [];
-          window.dataLayer.push({ event: 'generate_lead', ...leadParams });
-          if (typeof window.gtag === 'function') {
-            window.gtag('event', 'generate_lead', leadParams);
+          if (window.EvoloAnalytics && typeof window.EvoloAnalytics.load === 'function') {
+            /* Se ha già accettato i cookie ma lo script non è partito, forziamo il load */
+            try {
+              if (localStorage.getItem('evolo_cookie_consent') === 'accepted') {
+                window.EvoloAnalytics.load();
+              }
+            } catch {
+              /* ignore */
+            }
           }
           if (window.EvoloAnalytics && typeof window.EvoloAnalytics.trackEvent === 'function') {
             window.EvoloAnalytics.trackEvent('generate_lead', leadParams);
+          } else if (typeof window.gtag === 'function') {
+            if (window.EvoloAnalytics && window.EvoloAnalytics.wantsDebug && window.EvoloAnalytics.wantsDebug()) {
+              leadParams.debug_mode = true;
+            }
+            window.gtag('event', 'generate_lead', leadParams);
           }
         } else {
           resetCaptcha();

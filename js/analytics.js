@@ -4,12 +4,21 @@
   const GA_ID = 'G-TCB4S4BPWH';
   const CLARITY_ID = 'xu58plvbwu';
   let loaded = false;
+  let loading = false;
 
   window.dataLayer = window.dataLayer || [];
   function gtag() {
     window.dataLayer.push(arguments);
   }
   window.gtag = gtag;
+
+  function wantsDebug() {
+    try {
+      return /(?:^|[?&])ga_debug=1(?:&|$)/.test(window.location.search);
+    } catch {
+      return false;
+    }
+  }
 
   /* Consent Mode v2 default: denied until banner accept */
   gtag('consent', 'default', {
@@ -23,12 +32,13 @@
   });
 
   function trackEvent(name, params) {
-    if (typeof window.gtag === 'function') {
-      if (params) {
-        window.gtag('event', name, params);
-      } else {
-        window.gtag('event', name);
-      }
+    if (typeof window.gtag !== 'function') return;
+    const payload = params ? { ...params } : {};
+    if (wantsDebug()) payload.debug_mode = true;
+    if (Object.keys(payload).length) {
+      window.gtag('event', name, payload);
+    } else {
+      window.gtag('event', name);
     }
   }
 
@@ -48,22 +58,31 @@
   }
 
   function loadGoogleAnalytics() {
-    if (loaded) return;
-    loaded = true;
+    if (loaded || loading) return;
+    loading = true;
 
     gtag('consent', 'update', {
       analytics_storage: 'granted',
     });
 
+    const config = { anonymize_ip: true };
+    if (wantsDebug()) config.debug_mode = true;
+
+    /* Standard GA bootstrap: stub queue first, then load library */
+    gtag('js', new Date());
+    gtag('config', GA_ID, config);
+
     const script = document.createElement('script');
     script.async = true;
     script.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+    script.onload = function () {
+      loaded = true;
+      loading = false;
+    };
+    script.onerror = function () {
+      loading = false;
+    };
     document.head.appendChild(script);
-
-    gtag('js', new Date());
-    gtag('config', GA_ID, {
-      anonymize_ip: true,
-    });
 
     loadMicrosoftClarity();
   }
@@ -116,7 +135,9 @@
       if (
         hrefLower.includes('visitamedical') ||
         hrefLower.includes('civicos') ||
-        hrefLower.includes('caladelsol')
+        hrefLower.includes('caladelsol') ||
+        hrefLower.includes('lifestylelimitless') ||
+        hrefLower.includes('limitless-lifestyle')
       ) {
         trackEvent('clic_portfolio');
         return;
@@ -138,8 +159,20 @@
     bindConversionClicks();
   }
 
+  /* Auto-enable GA debug when ?ga_debug=1 and consent already accepted */
+  if (wantsDebug()) {
+    try {
+      if (localStorage.getItem('evolo_cookie_consent') === 'accepted') {
+        loadGoogleAnalytics();
+      }
+    } catch {
+      /* ignore */
+    }
+  }
+
   window.EvoloAnalytics = {
     load: loadGoogleAnalytics,
     trackEvent: trackEvent,
+    wantsDebug: wantsDebug,
   };
 })();
